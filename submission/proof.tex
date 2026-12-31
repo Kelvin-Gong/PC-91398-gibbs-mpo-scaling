@@ -1,0 +1,806 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype,fancyhdr,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp MPO bounds for long-range Gibbs states at fixed and increasing accuracy},pdfauthor={Rui-Yang Gong}}
+\definecolor{navy}{HTML}{18324B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}PC-91398 \quad Long-range Gibbs states}
+\fancyhead[R]{\small\sffamily\color{navy}Schmidt sums and MPO approximation}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\herm}{\operatorname{Re}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\cut}{\mathrm{cut}}
+\newcommand{\far}{\mathrm{far}}
+\newcommand{\intr}{\mathrm{in}}
+\newcommand{\tail}{\mathrm{tail}}
+\newcommand{\good}{\mathcal G}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\su}{\mathsf S}
+
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}PHYSICS COMMONS \quad / \quad PC-91398 \quad / \quad FULL SOLUTION}\\[9pt]
+{\noindent\fontsize{21}{24}\selectfont\bfseries\color{navy}Sharp MPO bounds for long-range Gibbs states\\at fixed and increasing accuracy\par}
+\medskip
+\noindent\textbf{Rui-Yang Gong}\\
+{\small School of Physics, Sun Yat-sen University, Guangzhou 510275, China\\
+Department of Physics and Synergetic Innovation Center for Quantum Effects and Applications,\\
+Hunan Normal University, Changsha 410081, China\par}
+\medskip
+\noindent
+At inverse temperature $60$, the worst-case logarithmic MPO bond dimension of a
+$2N$-qubit chain with $r^{-3/2}$ interactions is $\Theta(N^{1/3})$ at global trace
+error $1/10$. We bound the \emph{entire} Schmidt sum of the exact canonical purification at every cut.
+Its R\'enyi entropies of all orders $\alpha\ge1/2$ have the same sharp worst-case scaling as the
+mutual information, $\Theta(N^{1/3})$. The resulting bound on the logarithmic bond dimension is $O(N^{1/3}+\log(1/\epsilon))$ for arbitrary
+accuracy. For $\epsilon=\exp(-cN^\gamma)$ with $0<\gamma<1$, the optimal worst-case
+power is $\max\{1/3,\gamma\}$. Two diagonal models explain the crossover. Correlated
+magnetic blocks set the cost at fixed accuracy, while many weak independent spin pairs
+force extra rank at high accuracy.
+
+\section{The bounds and their meaning}
+Consider $n=2N$ qubits in the order $1,\ldots,n$ on an open chain. In the units of
+PC-91398~\cite{problem}, let
+\[
+ H=\sum_i h_i+\sum_{i<j}h_{ij},\qquad
+ \|h_i\|\le1,\qquad \|h_{ij}\|\le |i-j|^{-3/2}.
+\]
+Each term is Hermitian on the indicated sites. There is one total term per pair.
+The terms may depend on $N$ and need not commute. Set $T=30$, $Z_D=\Tr e^{-2TD}$
+for Hermitian $D$, $Z=Z_H$, $\rho_H=e^{-2TH}/Z$, and $Y=\sqrt{\rho_H}=e^{-TH}/\sqrt Z$.
+We use the operator norm $\|\cdot\|$, Schatten norms $\|\cdot\|_p$, and natural logarithms
+unless a base is indicated.
+
+Let $D_\epsilon(H)$ be the least maximal bond dimension of a complex open-boundary
+matrix product operator (MPO) $X$ in the given order such that
+$\|X-\rho_H\|_1\le\epsilon$. The norm is global and unhalved. There are no trace,
+Hermiticity or positivity constraints on $X$. Define $L_\epsilon(N)=\sup_H\log D_\epsilon(H)$
+and $L_\epsilon^{\rm diag}(N)$ by restricting the Hamiltonians to the computational
+diagonal. The problem asks about $L(N)=L_{1/10}(N)$.
+
+Pair each site with its own copy. Explicitly,
+$|P\rangle=\sum_{a,b}P_{ab}\bigotimes_i(|a_i\rangle_i\otimes|b_i\rangle_{i'})$.
+Write $\Pi_k(P)$ for the sum of the Schmidt coefficients of $|P\rangle$ across the cut
+after the first $k$ pairs. Equivalently,
+\begin{equation}\label{eq:projective}
+ \Pi_k(P)=\inf_{P=\sum_j A_j\otimes B_j}\sum_j\|A_j\|_2\|B_j\|_2 .
+\end{equation}
+The Schmidt decomposition attains this infimum. The reverse inequality follows from
+the triangle inequality for the nuclear norm of the unfolded matrix. A single product
+has $\Pi_k(P)=\|P\|_2$. In particular, $\Pi_k$ obeys the integral triangle inequality.
+
+\begin{theorem}[Exact purification and MPO approximation]\label{thm}
+For every cut and every allowed Hamiltonian,
+\begin{equation}\label{eq:main}
+  \log\Pi_k(Y)\le B(n),\qquad B(n)=
+  \begin{cases}
+   2^{25}n^{1/3} & n\ge2^{360},\\
+   300\sqrt n & n<2^{360}.
+  \end{cases}
+\end{equation}
+For every $0<\epsilon\le1$ there is a single positive semidefinite trace-one MPO $X$
+with $\|X-\rho_H\|_1\le\epsilon$ and
+\begin{equation}\label{eq:eps}
+ \log D_X\le\min\{N\log4,\ 4B(n)+4\log(4n/\epsilon)+2\log2\}
+ =O\big(N^{1/3}+\log(1/\epsilon)\big).
+\end{equation}
+In particular the answer to PC-91398 is affirmative. For all $N\ge1$,
+\begin{equation}\label{eq:pc}
+ \frac{N^{1/3}}{800}\le L_{1/10}^{\rm diag}(N)\le L(N)\le 2^{72}N^{1/3}.
+\end{equation}
+The upper constant can be replaced by $2^{29}$ when $2N\ge2^{360}$.
+\end{theorem}
+
+\begin{theorem}[Accuracy dependence]\label{thm:accuracy}
+Fix $0<\delta<1$. Uniformly for $\log 10\le t=\log(1/\epsilon)\le N^{1-\delta}$,
+\begin{equation}\label{eq:sharp}
+ L_\epsilon^{\rm diag}(N)\asymp_\delta L_\epsilon(N)
+ \asymp_\delta N^{1/3}+t .
+\end{equation}
+The comparison constants depend only on $\delta$. One diagonal Hamiltonian sequence
+attains this order simultaneously throughout the range. In particular, for every fixed $c>0$ and $0<\gamma<1$,
+\[
+ L_{\exp(-cN^\gamma)}(N)=\Theta_{c,\gamma}\big(N^{\max\{1/3,\gamma\}}\big).
+\]
+At very high accuracy, $\epsilon\le(8N^{3/2})^{-N}$ suffices for
+$L_\epsilon(N)=N\log4$ and $L_\epsilon^{\rm diag}(N)=N\log2$.
+\end{theorem}
+
+\paragraph{One MPO for all cuts.}
+Assume \eqref{eq:main} and take $d=\lceil(4n/\epsilon)^2 e^{2B(n)}\rceil$.
+For nonincreasing Schmidt coefficients $s_j$ of $Y$ at cut $k$,
+$\sum_{j>d}s_j^2\le s_{d+1}\Pi_k(Y)\le\Pi_k(Y)^2/d$.
+Let $P_k$ project onto the first at most $d$ left Schmidt vectors of $Y$ in the
+Hilbert--Schmidt (HS) space, with identity on the suffix. By telescoping,
+\[
+ \widetilde Y=P_1\cdots P_{n-1}Y,\qquad
+ \|Y-\widetilde Y\|_2
+ \le\sum_{k=1}^{n-1}\|P_1\cdots P_{k-1}(I-P_k)Y\|_2\le\epsilon/4 .
+\]
+The projections act from right to left. Once $P_k$ has imposed rank at most $d$,
+each remaining projection acts only on the left of that cut. Successive singular value
+decompositions give open-boundary tensors $A_i^{ab}$ for $\widetilde Y$ of bond at most $d$.
+Normalize to $\widehat Y=\widetilde Y/\|\widetilde Y\|_2$, absorbing the scalar at the
+first site. Then $\|\widehat Y-Y\|_2\le\epsilon/2$ by the reverse triangle inequality.
+The tensors $\sum_b A_i^{ab}\otimes\overline{A_i^{cb}}$ of the normalized representation
+give $X=\widehat Y\widehat Y^\dagger$ with bond at most $d^2$.
+Using $\|AB\|_1\le\|A\|_2\|B\|_2$ gives $\|X-\rho_H\|_1\le2\|\widehat Y-Y\|_2$.
+Also every exact operator has bond at most $4^N$ by the dimensions of its unfoldings.
+This proves \eqref{eq:eps}. At $\epsilon=1/10$ the second bound there is at most
+$2^{28}n^{1/3}$ above the threshold (use $\log n\le3n^{1/3}$), and at most
+$1226\sqrt n$ below it (use $\log n\le\sqrt n$). In the latter case
+$\sqrt n<2^{60}n^{1/3}$, giving \eqref{eq:pc} with the lower construction in
+Appendix~\ref{sec:lower}.
+
+\paragraph{Spatial correlations in the exact state.}
+Let $L,R$ denote the two sides of a cut, with copies $L',R'$. The eigenvalues of
+the reduced state of $LL'$ in the normalized $|Y\rangle$ are $s_j^2$. With $\su$ the
+von Neumann entropy,
+\begin{equation}\label{eq:entropy}
+ I_{\rho_H}(L:R)\le \su(LL')_{|Y\rangle}
+ \le \su_{1/2}(LL')_{|Y\rangle}=2\log\Pi_k(Y).
+\end{equation}
+Strong subadditivity gives $\su(LL')+\su(LR)\ge\su(L)+\su(LL'R)$, and purity
+gives $\su(LL'R)=\su(R')=\su(R)$ since the copy has state $\rho_H^{\mathsf T}$.
+For the second inequality use $\sum_{s_j>0}s_j^2\log(1/s_j)\le\log\sum_j s_j$ by Jensen.
+Appendix~\ref{sec:lower} gives the sharp worst-case order $\Theta(N^{1/3})$ for mutual information
+and every purification R\'enyi entropy of order $\alpha\ge1/2$, even the min-entropy.
+
+\paragraph{Relation to earlier work.}
+Yan's problem and note~\cite{problem,yan} give the diagonal obstruction and a global sweep
+using the absolute cut-weight estimate of Kuang~\cite{kuang}. The earlier submission
+\cite{parallel} treats the fixed-error question through a short-time relative approximation
+and a complex moment rule. Our route controls the full sum in \eqref{eq:main}.
+A small HS tail alone could still contain very many small coefficients. We also
+derive rank lower bounds that depend on the requested accuracy. All upper bounds are
+existence statements.
+
+\paragraph{Why a cube root appears.}
+The Pauli coefficients of crossing interactions at distances of order $R$ form
+a matrix of squared Frobenius norm $O(1/R)$. Beyond its first $p$ singular modes
+the induced sum of squares is bounded by $O(\sqrt{R/p})$. Integrating the leading
+modes in groups costs $O(R^{1/3})$ in the logarithm when $p$ is chosen so that
+$p=\sqrt{R/p}$. Sections~2--5 show why this balance survives noncommutativity.
+Appendix~\ref{sec:precision} proves Theorem~\ref{thm:accuracy} by testing weak
+correlations that become individually resolvable at high accuracy.
+
+\section{The cost of a cut and its singular modes}
+Fix a cut for the upper-bound proof and abbreviate $\Pi_k$ by $\Pi$.
+Write $H=H_{\intr}+V_{\cut}$, where $H_{\intr}=H_L+H_R$ contains only terms assigned to one
+side. At distance $r$ at most $r$ edges cross, so the sum of their norms over all distances is
+at most $2\sqrt n$. In the Pauli basis $I,X,Y,Z$, the 16 real coefficients of a two-site term
+have squared sum $\Tr(h_{ij}^2)/4\le\|h_{ij}\|^2$, with the trace over that pair.
+Their absolute sum is at most $4\|h_{ij}\|$. Thus $V_{\cut}=\sum_j A_j\otimes B_j$ with product weight
+$\sum_j\|A_j\|\|B_j\|\le8\sqrt n$.
+
+\paragraph{The direct bound.}
+Expand $e^{-TH}$ in time-ordered insertions of these products around $H_{\intr}$.
+With propagation intervals $\Delta_j$ summing to $T$, each term is a product across the cut.
+For its HS norm, use Schatten H\"older with $p_j=2T/\Delta_j$ on each propagator and
+operator norm on each insertion. The propagators cost
+$\prod_j Z_{H_{\intr}}^{\Delta_j/(2T)}=\sqrt{Z_{H_{\intr}}}$.
+The time simplex for $q$ insertions has volume $T^q/q!$. Min--max eigenvalue comparison
+gives $\sqrt{Z_{H_{\intr}}/Z}\le e^{T\|V_{\cut}\|}$. Thus
+\[
+ \Pi(Y)\le e^{8T\sqrt n}\sqrt{Z_{H_{\intr}}/Z}\le e^{300\sqrt n}.
+\]
+This proves the small-$n$ part of \eqref{eq:main}. Henceforth take
+$v=n^{1/6}\ge2^{60}$, $M=v^2=n^{1/3}$.
+
+\paragraph{Splitting by distance.}
+Assign each crossing pair to $R\le j-i<2R$ with $R$ a power of two.
+Shells with $R<v^4$ form $V$, the near part. Their distances are below $2v^4$, so
+$\|V\|\le 3M$ and the corresponding Pauli product weight is $w\le12M$.
+For each remaining shell let $V_R$ be its interaction, and write
+$V_{\far}=\sum_R V_R$. Form the real Pauli coefficient matrix $M_R$ of $-V_R$, indexing the rows by left pairs $(i,\alpha)$ and columns by right pairs
+$(j,\gamma)$ of site and Pauli label. Identity labels at different sites are kept distinct.
+Use only the at most $4R$ sites touched by the shell. Then
+\begin{equation}\label{eq:mr}
+ \|M_R\|_F^2\le\sum_{R\le r<2R}r^{-2}\le2/R,\qquad
+ \max_{u,w}\{\|(M_R)_{u,:}\|_2,\|(M_R)_{:,w}\|_2\}\le\sqrt2/R.
+\end{equation}
+Indeed each site has at most $2R$ partners. The bounds concern the coefficient labels, so repeated identity operators do not require orthogonality across sites. For a real singular value decomposition
+$M_R=U\operatorname{diag}(s_a)W^{\mathsf T}$ in decreasing order, $s_a\le\sqrt{2/(Ra)}$.
+Discard zero singular values. Let $L_a,R_a$ be the sums of one-site Pauli operators with
+coefficients the respective columns of $U,W$. Including the shell in the mode label
+when summing across shells, define
+\begin{equation}\label{eq:c}
+ C_a=\sqrt{s_a}(L_a+R_a)=\sum_i c_{ia},\qquad
+ S=\sum_a C_a^2,\qquad H_0=H-V+S/2 .
+\end{equation}
+The operators $C_a$ are Hermitian. Since the two sides commute,
+$\sum_{a\in R}s_aL_a R_a=-V_R$. Thus
+$H_0=H_{\intr}+\frac12\sum_a s_a(L_a^2+R_a^2)$ has no crossing terms.
+
+\paragraph{Covariance and the split within each shell.}
+Write $c_{ia}=\sum_\alpha f_{i\alpha,a}P_{i\alpha}$ in single-site Pauli matrices.
+In one shell, $f_R=\left(\begin{smallmatrix}U\\ W\end{smallmatrix}\right)\operatorname{diag}(\sqrt{s_a})$ and
+$Q_R=f_Rf_R^{\mathsf T}$. We have
+\[
+ \|Q_R\|\le4/\sqrt R,\qquad
+ \|(Q_R)_{j,:}\|_2\le2/R,\qquad \|(Q_R)_{j,:}\|_{\ell^1}\le8/\sqrt R .
+\]
+Indeed $f_R^{\mathsf T}f_R=2\operatorname{diag}(s_a)$, and the squared row norm
+of $Q_R$ equals twice the corresponding squared row or column norm of $M_R$.
+The last bound uses at most $16R$ coordinates.
+For any nonempty subset $I$ of modes of this shell, the column of Pauli operators maps a vector
+to a direct sum with squared norm at most $16R$ times its original squared norm. Applying
+the restricted covariance on that direct sum gives
+\[
+ \left\|\sum_{a\in I} C_a^2\right\|\le32R\max_{a\in I}s_a .
+\]
+Put modes with $a>R^{1/3}$ into the tail and denote their total square sum by $S_{\tail}$.
+Group the rest by $g=(R,p)$ with dyadic $p\le a<2p$, $a\le R^{1/3}$.
+Geometric summation over $R<n$ yields
+\begin{equation}\label{eq:sums}
+ \|S\|\le256\sqrt n,\qquad
+ \|S_{\tail}\|\le320M,\qquad
+ \left\|\sum_{a\in g} C_a^2\right\|\le b_g^2:=64\sqrt{R/p}.
+\end{equation}
+The full sum costs at most $64\sqrt R$ per shell, the tail at most $64R^{1/3}$.
+To see why the full sum needs its own estimate, take $n$ a large power of two, the middle
+cut, and $h_{ij}=-n^{-3/2} Z_iZ_j$ between the first and last quarters only. The single
+shell $R=n/2$ has one nonzero mode with $C=n^{-3/4}\sum_i Z_i$ on the two quarters.
+Thus $\|S\|=\sqrt n/4$ while $S_{\tail}=0$.
+
+\paragraph{Local estimates.}
+Pad the matrices by zeros on the common set of site labels. For $Q=\sum_R Q_R$,
+\[
+ \|Q\|\le16/v^2,\quad Q_{jj}\le4/v^4,\quad
+ \Tr Q\le32(1+\log_2 n),\quad
+ \max_j\sum_l|Q_{jl}|\le32 .
+\]
+These follow by summing the row bounds, using $R\ge v^4$ and at most $16R$ coordinates per
+shell. In particular $H_0$ has a Hermitian decomposition into terms $h_D^0$ on at most
+two sites, with
+\begin{equation}\label{eq:degree}
+ \max_i\sum_{D\ni i}\|h_D^0\|
+ \le 1+2\sum_{r\ge1}r^{-3/2}+4\cdot32\le140.
+\end{equation}
+For the same-side part of $S/2$, symmetrize same-site products and combine the two orders of
+each distinct pair. Each site has four labels. The bound also holds for $H_{\intr}$.
+
+Use the real HS space of $2\times2$ complex matrices with inner product
+$\herm\Tr X^\dagger Y$ and norm $\|\cdot\|_F$. Define
+\[
+ \tau_i=\sum_a\|c_{ia}\|_F^2,\quad \tau=\sum_i\tau_i,\quad
+ q=\left\|z\mapsto\left(\sum_a c_{ia}z_a\right)_i\right\|^2 .
+\]
+The map uses the Euclidean norm on the input and the direct-sum norm on the output.
+Pauli orthogonality gives $\tau_i=2\sum_\alpha Q_{i\alpha,i\alpha}$ and $q=2\|Q\|$. Thus
+\begin{equation}\label{eq:noise}
+ \tau_i\le32/v^4,\qquad \tau\le64(1+\log_2 n)\le v,\qquad q\le32/v^2 .
+\end{equation}
+The logarithmic estimate follows from $v\ge2^{60}$ and monotonicity of
+$(1+6\log_2 v)/v$ there.
+
+
+\section{A stopped stochastic representation}
+The leading modes in \eqref{eq:sums} can contribute order $\sqrt n$ to $\|S\|$.
+We represent the interaction by a real random field on individual sites and treat these
+modes by an endpoint integral. To keep control of the full Schmidt sum, we turn off the
+noise at the first exit from a specified region and keep the original imaginary-time
+evolution running. This preserves the mean exactly.
+
+\paragraph{Local flows and stopping rule.}
+Let $W_a$ be independent standard real Brownian motions, one for each mode. First consider
+the unrestricted local flows on $0\le t\le T$
+\begin{align*}
+ B_i(t)&=\sum_a c_{ia}W_a(t),\qquad K_i=\sum_a c_{ia}^2,\\
+ dU_i&=\sum_a c_{ia}U_i\,dW_a+\tfrac12 K_iU_i\,dt
+       =\sum_a c_{ia}U_i\circ dW_a,\qquad U_i(0)=I .
+\end{align*}
+Here $\circ$ denotes Stratonovich integration. Each $U_i$ is invertible by the product rule
+with the right-multiplication flow of negative coefficients. Set
+\begin{align*}
+ D_i&=U_i-I,\qquad \mathcal R_i=D_i-B_i,\qquad A_*=2^{36},\\
+ E&=\sum_i(\|D_i\|_F^2+\|B_i\|_F^2),\qquad
+ F=\sum_i\sqrt{v^{-8}+\|\mathcal R_i\|_F^2}.
+\end{align*}
+Let $\sigma$ be the first time any of the following levels is reached, capped at $T$,
+and let $\bad$ be the event that a level is reached by $T$. Write $\good=\bad^c$.
+\begin{equation}\label{eq:stops}
+ \max_i\big(\|D_i\|_F\vee\|B_i\|_F\big)=1/4,\qquad
+ E=A_*v,\qquad F=3v^2 .
+\end{equation}
+We claim that
+\begin{equation}\label{eq:badprob}
+ \Prob(\bad)\le e^{-2^{17}v^3}.
+\end{equation}
+All estimates below hold up to and including $\sigma$. For a continuous real martingale
+starting at zero with quadratic variation at most $b$, the probability of reaching $a>0$
+is at most $\exp(-a^2/(2b))$. This follows by stopping the exponential supermartingale
+$\exp(\theta M_t-\theta^2\langle M\rangle_t/2)$ at the first crossing with $\theta=a/b$.
+
+\paragraph{Single-site level.}
+Since $\|U_i\|\le2$ and $\|K_i\|_F\le\tau_i$, the drift of $D_i$ has Frobenius norm
+at most $\tau_i$. Every real coordinate of $D_i$ or $B_i$ has quadratic variation rate
+at most $4\tau_i$. If the first level is reached, a coordinate martingale has modulus
+at least $1/(4\sqrt8)-30\cdot32/v^4>1/16$. Accounting for both signs and the eight
+real coordinates of each matrix gives probability at most $32n\exp(-v^4/2^{21})$.
+
+\paragraph{Quadratic level.}
+The variance traces for $D_i$ and $B_i$ sum over $i$ to at most $4\tau$ and $\tau$,
+respectively. The additional drift in $E$ is at most $\tau/2$. The joint noise map sends
+$z$ to $(C_i(z)U_i,C_i(z))_i$ with $C_i(z)=\sum_a c_{ia}z_a$. Its squared norm is at
+most $5q$. Thus $E$ has drift at most $6\tau$ and quadratic variation rate at most $20qE$.
+By \eqref{eq:noise}, reaching $A_*v$ requires a martingale increment of at least $A_*v/2$
+with quadratic variation at most $19200A_*/v$. The probability is bounded by
+$\exp(-A_* v^3/153600)$.
+
+\paragraph{Remainder level.}
+The crucial second-order quantity satisfies
+\[
+ d\mathcal R_i=\sum_a c_{ia}D_i\,dW_a+\tfrac12 K_i U_i\,dt .
+\]
+The smoothed norm in $F$ has gradient of norm at most 1 and Hessian of norm at most
+$v^4$. Hence the drift of $F$ is bounded by
+$\tau+\frac12v^4\sum_i\tau_i\|D_i\|_F^2\le\tau+16E$.
+If $g_i$ is that gradient, its martingale coefficient is obtained by applying the real
+adjoint of $z\mapsto(C_i(z))_i$ to $(g_iD_i^\dagger)_i$. This bounds the quadratic
+variation rate by $qE$, also for correlated sites. We have $F(0)=n/v^4=v^2$.
+The drift integral is at most $30(1+16A_*)v\le v^2$ and the quadratic variation at most
+$960A_*/v$. The probability of reaching $3v^2$ is at most $\exp(-v^5/(1920A_*))$.
+Each of the three probability bounds is at most $e^{-2^{18}v^3}$ for $v\ge2^{60}$,
+using $\log(32n)\le32v^3$ for the first. Their sum proves \eqref{eq:badprob}.
+
+\paragraph{Evolution before and after stopping.}
+Write $\overline W_a(t)=W_a(t\wedge\sigma)$, and in what follows freeze $U_i,B_i,D_i,\mathcal R_i$
+at $\sigma$. Define the global auxiliary matrix $\mathcal X$ by the It\^o equation
+\begin{equation}\label{eq:ito}
+ d\mathcal X_t=-H\mathcal X_t\,dt+\sum_a C_a\mathcal X_t\,d\overline W_a(t),
+ \qquad \mathcal X_0=I .
+\end{equation}
+Its unique solution agrees with the unrestricted linear equation up to $\sigma$ and
+equals $e^{-(t-\sigma)H}\mathcal X_\sigma$ thereafter.
+At fixed $n$ the coefficients are bounded. Applying It\^o's formula to the squared
+HS norm stopped at a large radius, followed by Gr\"onwall and Fatou, gives
+$\sup_{t\le T}\E\|\mathcal X_t\|_2^2<\infty$. Thus the stochastic integral has mean zero and
+\begin{equation}\label{eq:mean}
+ \E\mathcal X_T=e^{-TH}.
+\end{equation}
+Before $\sigma$ the Stratonovich drift is $-(H+S/2)\mathcal X_t=-(H_0+V)\mathcal X_t$.
+After $\sigma$ the drift is $-H\mathcal X_t$. Let
+\[
+ (H_b(t),V_b(t))=
+ \begin{cases}
+ (H_0,V),&t\le\sigma,\\
+ (H_{\intr},V_{\cut}),&t>\sigma .
+ \end{cases}
+\]
+The product $U=\bigotimes_iU_i$ solves $dU=\sum_a C_aU\circ d\overline W_a$.
+By the Stratonovich product rule up to $\sigma$ and ordinary differentiation afterwards,
+$U^{-1}\mathcal X$ solves an ordinary differential equation with generator
+$-U^{-1}(H_b+V_b)U$. The two solutions agree at $\sigma$. The noise stops, while the original drift in \eqref{eq:ito} continues through time $T$.
+
+\section{Pathwise control of the noncommuting evolution}
+Only now fix a full path. Let
+\[
+ A_i=B_i(T)/T,\qquad
+ A=\sum_i A_i=T^{-1}\sum_a C_a W_a(\sigma),\qquad K=H_0-A,
+ \qquad G_i(t)=U_i(t)e^{-tA_i}.
+\]
+Here $B_i(T)$ uses the stopped motion. With $G=\bigotimes_iG_i$ and
+$P=e^{tA}U^{-1}\mathcal X_t$, ordinary differentiation on each interval gives
+\begin{equation}\label{eq:bridge}
+ \dot P=-\big[J(t)+G^{-1}V_b(t)G\big]P,\qquad
+ J(t)=G^{-1}H_b(t)G-A,\quad P(0)=I,\quad \mathcal X_T=G(T)P(T).
+\end{equation}
+The endpoint shift enters only this pathwise equation. $J(t)$ is a sum of two operators,
+one on each side of the cut.
+
+\paragraph{The first-order term.}
+Put $\theta=t/T$, $B_i^*=B_i(T)$, $L_i(t)=B_i(t)-\theta B_i^*$,
+$d_i=\|D_i(t)\|_F+\|B_i^*\|_F$, $r_i=\|\mathcal R_i(t)\|_F$.
+Since the frozen processes obey the closed bounds from \eqref{eq:stops},
+\[
+ \|G_i^{\pm1}\|\le2,\quad
+ \|G_i-I\|\le2d_i,\quad
+ \|G_i-I-L_i(t)\|\le r_i+2d_i^2 .
+\]
+For the last estimate expand the difference into $\mathcal R_i$,
+$e^{-\theta B_i^*}-I+\theta B_i^*$ and $D_i(e^{-\theta B_i^*}-I)$, using
+$\|D_i\|,\|B_i^*\|\le1/4$. For a support $D$ of at most two sites let
+$g=\bigotimes_{i\in D}G_i$, $L_D=\sum_{i\in D} L_i(t)$. Product expansion gives
+\[
+ \|g-I\|\le4\sum_{i\in D}d_i,\quad
+ \|g-I-L_D\|\le4\sum_{i\in D}(r_i+d_i^2),\quad
+ \|g^{-1}\|\le4.
+\]
+For any Hermitian term $h$ on $D$, the exact identity
+\[
+ g^{-1}hg-h-[h,L_D]=[h,g-I-L_D]+(g^{-1}-I)[h,g-I]
+\]
+bounds the right side in norm by $512\|h\|\sum_{i\in D}(r_i+d_i^2)$.
+Indeed $\|g^{-1}-I\|\le4\|g-I\|$ and $(\sum_{i\in D}d_i)^2\le2\sum_{i\in D}d_i^2$.
+The commutator $[h,L_D]$ is anti-Hermitian. Writing $\herm J=(J+J^\dagger)/2$ and using
+$\sum_i(r_i+d_i^2)\le3M+4A_*v\le7M$, we obtain
+\[
+ \|\herm J(t)-(H_b(t)-A)\|\le512\cdot140\cdot7M\le2^{19}M,\qquad
+ \|G(T)\|\le e^{14M}.
+\]
+For the endpoint use $L_i(T)=0$ and multiply the individual norm bounds.
+After stopping, the extra cost of comparing to the \emph{same} $K$ is at most
+$\|H_{\intr}-H_0\|\le\|V_{\far}\|+\|S\|/2\le130\sqrt n$ by \eqref{eq:sums}.
+In particular
+\begin{equation}\label{eq:real}
+ \|\herm J(t)-K\|\le a,\qquad
+ a=2^{19}M+130\sqrt n\,\id_{\bad}.
+\end{equation}
+
+\paragraph{Propagation and insertion costs.}
+Let $W$ be a propagator of $-J(t)$ over a time interval of length $\Delta$. Then
+\[
+ \|W\|_{2T/\Delta}\le e^{a\Delta}Z_K^{\Delta/(2T)}.
+\]
+To see this, approximate $J$ by step functions separately on the two intervals.
+On each step the Lie product formula splits off unitary factors from the anti-Hermitian
+part. For each remaining factor $e^{-u\herm J}$ use Schatten exponent $2T/u$.
+Min--max eigenvalue comparison with \eqref{eq:real} gives
+$e^{au}Z_K^{u/(2T)}$ for its norm. H\"older gives the result on multiplication, and the
+propagators converge by the Duhamel difference formula in finite dimension.
+A zero-length interval contributes the identity.
+
+Expand \eqref{eq:bridge} in insertions of $G^{-1}V_bG$. Each conjugated Pauli product
+is still a product across the cut. It acts on at most two sites, so its norm increases by at
+most $16$. Between insertions the propagators factor across the cut, as does $G(T)$.
+As in the direct bound, each fixed term has $\Pi$ equal to its HS norm.
+The insertion weight before conjugation is bounded throughout by $w_*=12M$ on $\good$
+and $w_*=8\sqrt n$ on $\bad$. The ordered series converges absolutely, giving
+\begin{align}
+ \Pi(\mathcal X_T)
+ &\le e^{14M+aT}\sqrt{Z_K}\sum_{j\ge0}(16w_*T)^j/j!\notag\\
+ &\le \sqrt{Z_K}\exp\big(2^{24}M+7740\sqrt n\,\id_{\bad}\big).
+ \label{eq:path}
+\end{align}
+Here $14+30(2^{19}+16\cdot12)\le2^{24}$ and $30(130+16\cdot8)=7740$.
+
+
+\section{Endpoint integrals and the exact Schmidt sum}
+We first prove a trace estimate for independent standard real Gaussians $\xi_j$ and
+arbitrary finite Hermitian matrices $D,B_j$.
+\begin{equation}\label{eq:gauss}
+ \E\Tr e^{D+\sum_j\xi_jB_j}
+ \le (\Tr e^D)\exp\left(\tfrac12\left\|\sum_j B_j^2\right\|\right).
+\end{equation}
+Set $L=D+\sqrt u\sum_j\xi_jB_j$ and $f(u)=\E\Tr e^L$. Differentiation under the trace
+and Gaussian integration by parts give
+\[
+ f'(u)=\frac12\sum_j\int_0^1\E\Tr(B_j e^{sL}B_j e^{(1-s)L})\,ds
+ \le\frac12\left\|\sum_j B_j^2\right\|f(u).
+\]
+In the eigenbasis of $L$ the integrand is bounded by applying
+$e^{s l_a+(1-s)l_b}\le s e^{l_a}+(1-s)e^{l_b}$ to each squared matrix entry.
+Gaussian exponential moments justify the differentiation for $u>0$ and continuity at zero.
+Integration to $1$ proves \eqref{eq:gauss}.
+
+\paragraph{Paths that reach a level.}
+The stopped endpoint is generally non-Gaussian. For
+$F_0(w)=\Tr\exp(-2TH+2\sum_a w_a C_a)$, the trace exponential is convex in $w$.
+Indeed its second directional derivative is an integral of traces of the same nonnegative
+form as in the preceding display. Since $\sigma\le T$, optional sampling gives
+$W(\sigma)=\E[W(T)\mid\mathcal F_\sigma]$, and conditional Jensen implies
+$\E F_0(W(\sigma))\le\E F_0(W(T))$. By $K=H-V+S/2-A$, positivity of $S$ and min--max,
+\[
+ \E Z_K
+ \le e^{2T\|V\|}\E F_0(W(\sigma))
+ \le e^{2T(\|V\|+\|S\|)} Z ,
+\]
+where \eqref{eq:gauss} uses $B_a=2\sqrt T C_a$ over all modes.
+Cauchy--Schwarz with \eqref{eq:badprob} and \eqref{eq:path} now yields
+\begin{align}
+ \frac{\E[\id_{\bad}\Pi(\mathcal X_T)]}{\sqrt Z}
+ &\le e^{2^{24}M+7740\sqrt n}\sqrt{\Prob(\bad)\,\E Z_K/Z}\notag\\
+ &\le \exp\big((2^{24}+90)M-50116\sqrt n\big)\le1.
+ \label{eq:bad}
+\end{align}
+The net coefficient of $\sqrt n$ is $7740+30\cdot256-2^{16}=-50116$.
+This is an estimate in the Schmidt sum itself. An HS estimate alone would lose a factor
+depending on the dimension of the full Hilbert space.
+
+\paragraph{Paths that never reach a level.}
+On $\good$ we have $\sigma=T$. In the expectation on this event replace $K$ by
+$K_T=H_0-\sum_a\xi_a C_a/\sqrt T$, with $\xi_a=W_a(T)/\sqrt T$. After applying
+\eqref{eq:path} we may drop the indicator from $\E[\id_{\good}\sqrt{Z_{K_T}}]$ by
+positivity. The resulting integral uses the unrestricted independent Gaussians.
+No independence of $\good$ and the endpoint is required.
+
+For each group $g$ in \eqref{eq:sums}, the vector $(C_a\psi)_{a\in g}$ has direct-sum
+norm at most $b_g$ for every unit $\psi$. The reverse triangle inequality gives
+\[
+ \sum_{a\in g}(C_a-\xi_a I/\sqrt T)^2
+ \ \ge\ T^{-1}\big(\|\xi_g\|_2-\sqrt T b_g\big)_+^2 I .
+\]
+Complete these squares in $K_T=H-V+S/2-\sum_a\xi_a C_a/\sqrt T$ and discard the positive
+$S_{\tail}/2$. With $A_{\tail}=\sum_{a\in{\rm tail}}\xi_a C_a/\sqrt T$, min--max gives
+\begin{equation}\label{eq:heads}
+ \sqrt{Z_{K_T}}\le e^{T\|V\|}\sqrt{Z_{H-A_{\tail}}}
+ \prod_g\exp\!\left(\frac{\|\xi_g\|_2^2-(\|\xi_g\|_2-\sqrt T b_g)_+^2}{2}\right).
+\end{equation}
+The Gaussian density cancels the positive quadratic in each group. For its dimension
+$d_g\le p$ and radius $a=\sqrt T b_g$, use
+$(x-a)_+^2\ge\alpha x^2-\alpha a^2/(1-\alpha)$ with $\alpha=p/(p+a^2)$.
+Integrating the remaining Gaussian gives at most $e^{p/2}\alpha^{-d_g/2}$ for the group.
+Its logarithm is at most
+\[
+ \frac p2+\frac p2\log\left(1+\frac{1920\sqrt R}{p^{3/2}}\right).
+\]
+For $x=R^{1/3}$ the dyadic $p\le x$ satisfy
+$\sum p\le 2x$ and $\sum p\log(x/p)\le4x$, by summing backwards from the largest $p$
+using $\sum_{j\ge0}2^{-j}(j+1)=4$. Since
+$\log(1+1920(x/p)^{3/2})\le11+\tfrac32\log(x/p)$, a shell costs at most $15x$.
+Summing over shells costs at most $75M$. Grouping by singular-value index is what
+avoids a logarithmic loss.
+
+For the tail, \eqref{eq:gauss} and concavity of the square root give
+$\E\sqrt{Z_{H-A_{\tail}}}\le\sqrt Z\,e^{T\|S_{\tail}\|}\le\sqrt Z\,e^{9600M}$.
+Independence between groups and the tail in \eqref{eq:heads} yields
+\[
+ \frac{\E[\id_{\good}\Pi(\mathcal X_T)]}{\sqrt Z}
+   \le \exp\big((2^{24}+90+75+9600)M\big).
+\]
+Finally \eqref{eq:mean}, convexity of $\Pi$ and \eqref{eq:bad} imply
+\[
+ \Pi(Y)\le \E\Pi(\mathcal X_T)/\sqrt Z
+ \le 1+\exp\big((2^{24}+9765)M\big)\le e^{2^{25}M}.
+\]
+This proves \eqref{eq:main}. Each cut has its own auxiliary process, while the mean
+in \eqref{eq:mean} and the purification used for all projections are the same.
+
+\clearpage
+\appendix
+
+\section{Diagonal interactions attaining the exponent}\label{sec:lower}
+
+We use the signed block interaction and joint-event strategy in Yan's note~\cite{yan}. A hierarchical block model and a determinant argument give a self-contained proof with an explicit constant. For each $N$ we choose a diagonal Hamiltonian such that every $X$ with $\|X-\rho_H\|_1\le1/10$ has operator Schmidt rank $r_N(X)$ across the central cut satisfying
+\[
+  \log r_N(X)\ge N^{1/3}/800 .
+\]
+This implies the same lower bound on $L_{1/10}^{\rm diag}(N)$.
+
+\paragraph{Ordered blocks.}
+Recursively bisect a block whose length is a power of two. At each node of length $2l$, couple every pair in opposite halves by $-(2l)^{-3/2}Z_iZ_j$. Each pair occurs once and obeys the distance bound. Write $u$ for the mean spin of an isolated block at inverse temperature $60$.
+
+To merge two independent length-$l$ blocks, let $a,b$ be their absolute mean spins and set $t=60\sqrt l/2^{3/2}$. Averaging the two fair signs reweights the law of $(a,b)$ by $\cosh(tab)$. Zero means may be assigned independent fair signs. Each marginal mean can only increase since the marginal weight is increasing and has nonnegative covariance with its argument. Conditional on $a,b$, the signs disagree with probability $(1+e^{2tab})^{-1}$. The expected loss in absolute mean relative to $(a+b)/2$ is
+\[
+  \frac{\min(a,b)}{1+e^{2tab}}
+  \le \sqrt{ab}\,e^{-2tab}\le\frac{1}{2\sqrt t}.
+\]
+For $a,b\ge1/2$ the loss is at most $e^{-t/2}$. Writing $\delta_l=1-\E|u|$ at length $l$, the reweighted probability of $\min(a,b)<1/2$ is at most $4\delta_l$ by Markov's inequality. Thus
+\[
+ \delta_{2l}\le(1+2/\sqrt t)\delta_l+e^{-t/2},\qquad \delta_1=0 .
+\]
+For $l=2^k$ we have $t_k\ge20(\sqrt2)^k$. Hence $\sum_{k\ge0}2/\sqrt{t_k}<3$ and, using $(\sqrt2)^k\ge1+0.4k$, the sum of the additive terms is at most $e^{-10}/(1-e^{-4})<5\cdot10^{-5}$. Iteration gives $\delta_l<0.002$ and $\E u^2\ge1-2\delta_l\ge0.996$.
+
+\paragraph{Coupling the two halves.}
+Let $m$ be the largest power of two at most $N^{1/3}$. Place $m$ blocks of length $b=m^2$ on each side adjacent to the cut, leaving the remaining spins free. Let $J$ be the Sylvester Hadamard matrix of order $m$, so $J^tJ=mI$. For every spin pair in left block $i$ and right block $j$ use the coupling
+\[
+  -\frac{\lambda J_{ij}}{60b^2\sqrt m}\,Z_s Z_{s'},\qquad \lambda=1/4 ,
+\]
+where $s,s'$ denote the two sites. Their separation is at most $2m^3$, and the coefficient has modulus at most $(2m^3)^{-3/2}$.
+
+Let $\mu$ denote the independent-block law on one half, including the free spins. For configurations $x,y$ with vectors of block means $u,v$, define
+\[
+  L_0=\lambda u^tJv/\sqrt m,\qquad Q_0=\lambda^2m,\qquad
+  P_{xy}=\mu_x\mu_y e^{L_0}/Z_0,\qquad Z_0=\E e^{L_0},
+\]
+where expectations use $\mu\otimes\mu$. Given $u$ and $|v|$, averaging the signs of $v$ gives $\prod_j\cosh(\lambda |v_j|w_j)$ with $w=J^tu/\sqrt m$. Since $\|w\|_2^2\le m$ and $\log\cosh z\le z^2/2$, averaging $e^{L_0}$ over either half alone gives at most $e^{Q_0/2}$, and $\E e^{L_0/2}\le e^{Q_0/8}$. Independence and symmetry give $\E w_j^2=\E u_1^2$ and
+$\E w_j^4=(\E u_1^4+3(m-1)(\E u_1^2)^2)/m\le3$.
+The bound $\log\cosh z\ge z^2/2-z^4/12$ follows by integrating $\tanh z\ge z-z^3/3$ for $z\ge0$, since the difference has derivative $z^2-\tanh^2 z\ge0$. Jensen's inequality now gives
+\[
+ \log Z_0\ge\E\sum_j\log\cosh(\lambda|v_j|w_j)
+ \ge(0.996^2/2-\lambda^2/4)Q_0\ge0.48Q_0 .
+\]
+Consequently $P(L_0\le0.6Q_0)\le e^{0.3Q_0}\E e^{L_0/2}/Z_0\le e^{-0.055Q_0}$. For the marginals $p,q$ of $P$, the one-sided bounds yield $\log(P_{xy}/(p_xq_y))\ge L_0-0.52Q_0$. Thus the set $B=\{(x,y)\mid P_{xy}\ge e^s p_xq_y\}$ with $s=0.08Q_0=m/200$ has mass at least $1-e^{-0.055Q_0}$.
+
+\paragraph{A rank witness for complex approximants.}
+Reshape the computational diagonal of $X$ into a matrix $A$ indexed by $x,y$. Its rank is at most $r_N(X)$, and trace duality against diagonal phases gives $\sum_{x,y}|A_{xy}-P_{xy}|\le0.1$. Scale each row of $\ell^1$ norm greater than $p_x$ down to norm $p_x$. This costs at most another $0.1$ in entrywise error and gives a matrix $A'$ of rank $r\le r_N(X)$.
+
+In the $\ell^1$ unit ball of its complex row space choose $r$ vectors $v_k$ maximizing the absolute determinant in fixed coordinates. Compactness gives a nonzero maximum. Replacing one vector at a time shows that every vector in the ball has all coefficients of modulus at most one in this basis. Hence $|A'_{xy}|\le p_x\sum_k|v_k(y)|$. Each column satisfies $\sum_{x\,\mid\,(x,y)\in B}p_x\le e^{-s}$ by the definition of $B$. It follows that
+\[
+  0.8-e^{-0.055Q_0}\le\sum_{(x,y)\in B}|A'_{xy}|
+  \le r e^{-s}\le r_N(X)e^{-s}.
+\]
+For $m\ge512$ the left side exceeds $0.6$, giving $\log r_N(X)\ge m/400\ge N^{1/3}/800$. For $N<512^3$ use only $-Z_NZ_{N+1}$. Summing out the other spins cannot increase rank or entrywise error. In each row of the resulting two-spin probability table the diagonal entry exceeds the other by $\tanh(60)/2>0.1$. The perturbed table remains strictly diagonally dominant, so $\log r_N(X)\ge\log2>512/800$.
+
+\paragraph{Mutual information of the same example.}
+For the block family, $(p\otimes q)(B)\le e^{-s}$, whereas
+$P(B)\ge1-e^{-0.055Q_0}$. Apply the log-sum inequality on $B$ and its complement
+to the relative entropy $D(P\Vert p\otimes q)$. Bounding the binary entropy by $\log 2$ gives
+\[
+ I_{\rho_H}(L:R)\ge (1-e^{-0.055m/16})\,\frac{m}{200}-\log 2 .
+\]
+The state is diagonal, so the classical and quantum mutual informations coincide.
+Together with \eqref{eq:entropy} this proves that the worst-case mutual information,
+the entropy of $LL'$ in the canonical purification, and its R\'enyi entropy of order
+$1/2$ all grow as $\Theta(N^{1/3})$. The correlations in this lower-bound example
+are classical.
+
+\paragraph{Even the largest Schmidt coefficient is exponentially small.}
+In this diagonal example, the nonzero Schmidt coefficients of $Y$ are the singular
+values of $F_{xy}=\sqrt{P_{xy}}$. Put $a_x=\sqrt{\mu_x}$ and $b_y=\sqrt{\mu_y}$,
+with $\mu$ the reference block law on the respective sides. At each fixed $x$ the
+same product of hyperbolic cosines, with $\lambda$ replaced by $\lambda/2$, gives
+\[
+ (Fb)_x=\frac{a_x}{\sqrt{Z_0}}\sum_y\mu_y e^{L_0(x,y)/2}
+ \le e^{(1/8-0.24)Q_0}a_x.
+\]
+The transpose satisfies the corresponding inequality with $a,b$ interchanged.
+For every vector $z$, Cauchy--Schwarz gives
+$|(Fz)_x|^2\le(Fb)_x\sum_y F_{xy}|z_y|^2/b_y$.
+Summing over $x$ and using the transpose bound proves
+$\|F\|\le e^{-0.115Q_0}$. Hence even the min-entropy satisfies
+\[
+ \su_\infty(LL')_{|Y\rangle}=-2\log\|F\|\ge0.23Q_0=\frac{23m}{1600}.
+\]
+For probabilities $p_j=s_j^2$, the R\'enyi entropies
+$\su_\alpha=(1-\alpha)^{-1}\log\sum_j p_j^\alpha$ decrease with $\alpha$,
+with the usual limits at $1$ and $\infty$. This follows from convexity of
+$\log\sum_{p_j>0}p_j^\alpha$ by taking secant slopes from $1$.
+Thus the same diagonal family and \eqref{eq:main} give the sharp worst-case
+order $\Theta(N^{1/3})$ simultaneously for every $\alpha\in[1/2,\infty]$.
+
+
+\clearpage
+\section{How a smaller tolerance forces more bonds}\label{sec:precision}
+This appendix proves Theorem~\ref{thm:accuracy}. The block model in Appendix~\ref{sec:lower}
+already forces cost of order $N^{1/3}$ at every $\epsilon\le1/10$ by monotonicity.
+A second family isolates the dependence on $\epsilon$.
+
+\paragraph{Weak independent pairs.}
+Couple only $i$ and $N+i$ for $i=1,\ldots,N$. All pairs have separation $N$.
+Consider these two choices of pair Hamiltonian, writing $b=N^{-3/2}$ and $x=60b$.
+\begin{align*}
+ \text{Ising}\quad &-b\, Z\otimes Z,
+ &\rho_{\rm pair}&=\tfrac14(I\otimes I+\lambda Z\otimes Z),
+ &\lambda&=\tanh x,\\
+ \text{Singlet}\quad &-b\,|\psi^-\rangle\langle\psi^-|,
+ &\rho_{\rm pair}&=\tfrac14\Big(I\otimes I-\lambda\sum_{\nu=1}^3
+                   \sigma_\nu\otimes\sigma_\nu\Big),
+ &\lambda&=\frac{e^x-1}{e^x+3}.
+\end{align*}
+Here $\sigma_1,\sigma_2,\sigma_3$ are the Pauli matrices and
+$|\psi^-\rangle=(|01\rangle-|10\rangle)/\sqrt2$. Both terms have norm $b$.
+For the second identity, exponentiate the singlet projector using $P^2=P$ and
+$4P=I\otimes I-\sum_\nu\sigma_\nu\otimes\sigma_\nu$.
+In both models $\lambda>b/2$. For the Ising pair use concavity
+$\tanh(60b)\ge b\tanh(60)$, and for the singlet use
+$(e^x-1)/(e^x+3)\ge x/(x+4)\ge15b/16$.
+
+\paragraph{Testing a whole band of Pauli correlations.}
+For the Ising model use the alphabet $\{I,Z\}$ and set $q=2$. For the singlet use
+$\{I,\sigma_1,\sigma_2,\sigma_3\}$ and set $q=4$. Let $P_u$ be the Pauli word of
+length $N$ indexed by $u$ and $|u|$ its number of nonidentity letters.
+For an arbitrary operator $X$ define
+\[
+ \mathcal C(X)_{uv}=\Tr[(P_u\otimes P_v)X].
+\]
+If $X$ has MPO bond $D$, splitting its tensors at the middle gives a sum of at most
+$D$ products. Each product contributes a rank-one matrix or zero to $\mathcal C(X)$,
+so $\rank\mathcal C(X)\le D$. Pair independence and Pauli orthogonality give
+\[
+ \mathcal C(\rho_H)_{uv}=\id_{u=v}\,(\pm\lambda)^{|u|},\qquad
+ |\mathcal C(X)_{uv}-\mathcal C(\rho_H)_{uv}|
+ \le\|P_u\otimes P_v\|\,\|X-\rho_H\|_1\le\epsilon ,
+\]
+with the plus sign for Ising and the minus sign for singlet pairs.
+For weight $k$ the principal submatrix has size $m_k=\binom Nk(q-1)^k$.
+If $m_k\epsilon<\lambda^k$, every diagonal entry has modulus strictly larger
+than the sum of off-diagonal moduli in its row. This rules out a kernel vector
+by considering its largest coordinate, including for complex $X$. Since
+$m_k\le(3N)^k$, for $1\le k\le N$ we obtain
+\begin{equation}\label{eq:band}
+ \epsilon\le(6N^{5/2})^{-k}\quad\Longrightarrow\quad
+ D_\epsilon(H)\ge \binom Nk(q-1)^k .
+\end{equation}
+This is a one-cut obstruction to any approximation in the global trace norm.
+
+\paragraph{Matching the accuracy dependence.}
+Set $t=\log(1/\epsilon)$ and $a_N=\log(6N^{5/2})$. For $N\ge2$ we have
+$a_N\le6\log N$. If $2a_N\le t\le N^{1-\delta}$, take
+$k=\lfloor t/a_N\rfloor$. Then $k\ge t/(12\log N)$ and $k\le N^{1-\delta}$.
+The Ising case of \eqref{eq:band} gives
+\[
+ L_\epsilon^{\rm diag}(N)\ge\log\binom Nk
+ \ge k\log(N/k)\ge\delta t/12,
+\]
+because $(N-j)/(k-j)\ge N/k$ for $0\le j<k$.
+For $t<2a_N$, $t=O(\log N)=O(N^{1/3})$. Combining these cases with
+\eqref{eq:pc} and \eqref{eq:eps} proves \eqref{eq:sharp}. The two lower bounds
+may use different Hamiltonians because the quantity is a supremum. For fixed
+$c>0$ and $0<\gamma<1$, choose $0<\delta<1-\gamma$ and put $t=cN^\gamma$.
+
+\paragraph{Saturation at very high accuracy.}
+If $\epsilon\le(8N^{3/2})^{-N}$, then
+$q^N\epsilon\le(b/2)^N<\lambda^N$. The entire $q^N$ by $q^N$ correlation matrix
+is strictly diagonally dominant, so $D_\epsilon(H)\ge q^N$. An exact diagonal tensor
+has at most $2^N$ bond dimension by successive unfoldings of its diagonal entries.
+An arbitrary exact operator has at most $4^N$. This proves both saturation statements.
+The displayed threshold is sufficient. Between the ranges of
+\eqref{eq:sharp} and saturation, \eqref{eq:eps} and \eqref{eq:band} still apply.
+
+\paragraph{One diagonal sequence realizes the crossover.}
+Take $h=\lceil N/2\rceil$ and put the example of Appendix~\ref{sec:lower} on the central
+$2h$ sites. Use the remaining $\ell=N-h$ sites on each side for independent Ising pairs
+$(i,N+h+i)$, now with $b=(2N)^{-3/2}$. All terms obey the original distance bound.
+Tracing out either factor of this product Gibbs state contracts trace norm, even on
+complex errors by trace duality, and cannot increase the rank across the middle cut.
+The first factor forces $\log D\ge h^{1/3}/800$. For the second, the same row test
+works for $k=\lfloor t/\log(6(2N)^{5/2})\rfloor$ whenever $1\le k\le\ell$.
+For $2\log(6(2N)^{5/2})\le t\le N^{1-\delta}$ and sufficiently large $N$,
+$k\ge t/(16\log N)$ and $\ell/k\ge N^\delta/3\ge N^{\delta/2}$. Thus
+$\log D\ge k\log(\ell/k)\ge\delta t/32$. Below this range the first factor suffices.
+The Hamiltonian sequence is independent of both tolerance and $\delta$.
+
+\paragraph{Weak correlations at high resolution.}
+Return to the two independent-pair models with $b=N^{-3/2}$. Despite their full rank at
+sufficient accuracy, each eventually needs only bond one at any fixed positive tolerance.
+Indeed $\lambda\le 60b$ since $\tanh x\le x$ and $(e^x-1)/(e^x+3)\le1-e^{-x}\le x$. Pauli orthogonality gives
+\[
+ \|\rho_H-I/4^N\|_1
+ \le\sqrt{4^N\Tr\rho_H^2-1}
+ =\sqrt{(1+(q-1)\lambda^2)^N-1}=O(N^{-1}).
+\]
+The two halves are maximally mixed. Hence their mutual information is bounded by
+$\log(4^N\Tr\rho_H^2)=O(N^{-2})$ by Jensen's inequality for the entropy.
+Even $\log\Pi_N(Y)$ tends to zero by the direct bound of Section~2 with crossing
+weight $4Nb$ and interaction norm at most $Nb$.
+
+For these two families the cost can be determined throughout $t\ge2a_N$. Put
+$u=\min\{N,t/\log N\}$. Uniformly as $N\to\infty$,
+\begin{equation}\label{eq:pairlaw}
+ \log D_\epsilon(H)=\Theta\big(u\log(eN/u)\big).
+\end{equation}
+For the lower bound apply \eqref{eq:band} with
+$k=\min\{\lfloor N/2\rfloor,\lfloor t/a_N\rfloor\}$. Then $u/12\le k\le u$
+and $\log(N/k)\ge\max\{\log 2,\log(N/u)\}$. For the upper bound expand
+$\rho_H=4^{-N}\sum_w(\pm\lambda)^{|w|}P_w\otimes P_w$
+and keep weights at most $m=\min\{N,\lceil4t/\log N\rceil\}$. Every normalized word
+$4^{-N}P_w\otimes P_w$ has trace norm one and bond one. If $m<N$, the discarded
+trace norm is at most
+\[
+ \sum_{j>m}(3N\lambda)^j\le2N^{-(m+1)/4}\le e^{-t},
+\]
+using $3N\lambda\le180/\sqrt N\le N^{-1/4}$ for all sufficiently large $N$.
+For $m=N$ the expansion is exact. Setting $z=m/((q-1)N)\le1$, the number of words
+kept is at most $z^{-m}(1+(q-1)z)^N\le(e(q-1)N/m)^m$.
+Since $u\le m\le5u$, their sum gives the required MPO in the prescribed order.
+This last truncation uses the freedom to take a general approximant in PC-91398.
+
+\begin{thebibliography}{9}
+\bibitem{problem}
+L. Yan, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/13864}
+{Is log MPO bond dimension $O(N^{1/3})$ for 1D Gibbs states at decay exponent $3/2$?}
+Physics Commons, proposal \#13864, PC-91398.
+\bibitem{yan}
+L. Yan, \href{https://github.com/alexyan0431/gibbs-mpo-bounds/blob/1c368fa86e1cef198f25e8abbf37184e165f0be7/reference.tex}
+{Fixed-error MPO lower bounds for long-range Gibbs states}, research note, version 1,
+sections 1--5, commit \texttt{1c368fa}.
+\bibitem{kuang}
+F.-Y. Kuang, \href{https://github.com/fykuang02/open-problem/blob/b036650a4b4ff4f950a0ca1bb32cecc17d7069c6/problems/PC-5539/README.md}
+{Constructing a Gibbs purification at inverse-square decay with on-site quantum hopping},
+PC-5539, section 2, commit \texttt{b036650}.
+\bibitem{parallel}
+\texttt{gitchw}, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/14720}
+{Physics Commons submission \#14720},
+\href{https://github.com/gitchw/physics-commons-contributions/blob/c174cc730f8e1b1978e4c4be7d544e4bab2f873c/pc91398/proof.md}
+{A cube-root bound for the logarithmic MPO bond dimension}, sections 1 and 8,
+commit \texttt{c174cc7}.
+\end{thebibliography}
+\end{document}
+
+
