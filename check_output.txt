@@ -1,0 +1,30 @@
+PASS direct product weight and exponent
+PASS geometric sums over distance shells
+PASS degree and trace estimates
+PASS site threshold and quadratic variation
+PASS quadratic level
+PASS smoothed remainder
+PASS union at exponent 2^17
+PASS local inverse and conjugation
+PASS propagation and insertions
+PASS exit contribution in the full Schmidt sum
+PASS leading groups, tail and final sum
+PASS fixed error constants
+PASS isolated block recursion
+PASS pair constraint and pressure
+PASS event and rank
+PASS largest Schmidt coefficient and min-entropy
+PASS one leading mode can exceed the tail bound
+PASS signed cancellation for noncommuting modes
+PASS discrete mean with stopped noise and continuing drift, steps=2
+PASS discrete mean with stopped noise and continuing drift, steps=3
+PASS discrete mean with stopped noise and continuing drift, steps=6
+PASS singlet projector and Pauli signs
+PASS pair correlations and purity, q=2
+PASS three-pair word test, q=2
+PASS thermal intervals and rank thresholds, seven square sizes, q=2
+PASS pair correlations and purity, q=4
+PASS three-pair word test, q=4
+PASS thermal intervals and rank thresholds, seven square sizes, q=4
+PASS band sizes and binomial lower bound
+PASS pair truncation tail at N >= 2^32
